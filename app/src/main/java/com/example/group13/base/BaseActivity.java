@@ -13,7 +13,7 @@ import com.example.group13.R;
 import com.example.group13.activity.AttendanceHistoryActivity;
 import com.example.group13.activity.HomeActivity;
 import com.example.group13.activity.ProjectListActivity;
-import com.example.group13.activity.SettingActivity;
+import com.example.group13.activity.SettingLanguageActivity;
 import com.example.group13.helper.LanguageHelper;
 import com.example.group13.model.Employee;
 import com.google.firebase.auth.FirebaseAuth;
@@ -57,7 +57,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         if (id == R.id.navHome) target = HomeActivity.class;
         else if (id == R.id.navProject) target = ProjectListActivity.class;
         else if (id == R.id.navAttendance) target = AttendanceHistoryActivity.class;
-        else if (id == R.id.navAccount) target = SettingActivity.class;
+        else if (id == R.id.navAccount) target = SettingLanguageActivity.class;
 
         if (target != null && !getClass().equals(target)) {
             startActivity(new Intent(this, target));

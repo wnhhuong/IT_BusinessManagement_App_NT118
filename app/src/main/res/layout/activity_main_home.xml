@@ -61,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:paddingTop="20dp"
                 android:paddingStart="20dp"
-                android:text="@string/welcomeback"
+                android:text="@string/welcome"
                 android:textSize="16sp"
                 android:textColor="@color/darkblue"
                 android:fontFamily="@font/bevietnampro_regular"/>
@@ -87,31 +87,16 @@
                 android:textColor="@color/darkblue"
                 android:fontFamily="@font/bevietnampro_bold"/>
 
-            <HorizontalScrollView
-                android:id="@+id/horizontalTasks"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerRecentProjects"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_marginTop="5dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:overScrollMode="never"
                 android:scrollbars="none"
-                android:layout_marginTop="5dp">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp">
-
-                    <include layout="@layout/item_recent_project_card" />
-                    <include layout="@layout/item_recent_project_card" />
-                    <include layout="@layout/item_recent_project_card" />
-                    <include layout="@layout/item_recent_project_card" />
-
-                </LinearLayout>
-            </HorizontalScrollView>
+                android:orientation="horizontal"/>
 
             <GridLayout
                 android:id="@+id/actionGrid"
@@ -289,14 +274,6 @@
                         android:fontFamily="@font/bevietnampro_regular"/>
                 </LinearLayout>
             </GridLayout>
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/custom_edittext"
-                android:layout_marginLeft="20dp"
-                app:cardCornerRadius="30dp"
-                app:cardElevation="20dp"/>
         </LinearLayout>
     </ScrollView>
 

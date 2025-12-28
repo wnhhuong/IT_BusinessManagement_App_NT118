@@ -6,6 +6,9 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
+import android.text.Editable;
+import android.text.TextWatcher;
+
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -38,12 +41,38 @@ public class SalaryListActivity extends BaseActivity {
 
         db = FirebaseFirestore.getInstance();
 
+        setupNavigation();
         bindViews();
+
+        searchEmployee.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterSalaries(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+
         setupRecycler();
         setupActions();
         applyPermissionUI();
 
         loadSalaries();
+    }
+
+    private void filterSalaries(String query) {
+        List<Salary> filteredList = new ArrayList<>();
+        for (Salary salary : salaryList) {
+            if (salary.getEmployeeName() != null &&
+                    salary.getEmployeeName().toLowerCase().contains(query.toLowerCase())) {
+                filteredList.add(salary);
+            }
+        }
+        adapter.update(filteredList);
     }
 
     private void bindViews() {

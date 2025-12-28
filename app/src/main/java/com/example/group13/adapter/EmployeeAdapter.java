@@ -30,6 +30,11 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.Employ
         this.employeeList = employeeList;
     }
 
+    public void updateList(List<Employee> newList) {
+        this.employeeList = newList;
+        notifyDataSetChanged();
+    }
+
     public interface OnEmployeeActionListener {
         void onView(Employee employee);
         void onEdit(Employee employee);

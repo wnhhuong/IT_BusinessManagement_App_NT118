@@ -3,6 +3,7 @@ package com.example.group13.activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
@@ -24,7 +25,7 @@ public class EmployeeListActivity extends BaseActivity {
 
     private ImageButton btnBack, btnAddEmployee;
     private RecyclerView recyclerEmployee;
-
+    private EditText searchEmployee;
     private EmployeeAdapter employeeAdapter;
     private final List<Employee> employeeList = new ArrayList<>();
 
@@ -40,16 +41,42 @@ public class EmployeeListActivity extends BaseActivity {
         db = FirebaseFirestore.getInstance();
 
         bindViews();
+
+        searchEmployee.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterEmployees(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {}
+        });
+
         setupRecycler();
         setupActions();
 
         loadEmployeesFromFirebase();
     }
 
+    private void filterEmployees(String query) {
+        List<Employee> filteredList = new ArrayList<>();
+        for (Employee employee : employeeList) {
+            if (employee.getEmployeeName() != null &&
+                    employee.getEmployeeName().toLowerCase().contains(query.toLowerCase())) {
+                filteredList.add(employee);
+            }
+        }
+        employeeAdapter.updateList(filteredList);
+    }
+
     private void bindViews() {
         btnBack = findViewById(R.id.imageButtonBack);
         btnAddEmployee = findViewById(R.id.btnAddEmployee);
         recyclerEmployee = findViewById(R.id.recyclerEmployee);
+        searchEmployee = findViewById(R.id.searchEmployee);
     }
 
     private void setupRecycler() {

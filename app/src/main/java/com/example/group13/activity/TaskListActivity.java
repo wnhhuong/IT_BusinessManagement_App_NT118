@@ -2,6 +2,9 @@ package com.example.group13.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
@@ -22,7 +25,7 @@ public class TaskListActivity extends BaseActivity {
 
     private ImageButton btnAddTask, btnBack;
     private RecyclerView recyclerTask;
-
+    private EditText searchTask;
     private TaskAdapter taskAdapter;
     private List<Task> taskList;
     private List<String> taskIdList;
@@ -43,7 +46,23 @@ public class TaskListActivity extends BaseActivity {
             return;
         }
 
+        setupNavigation();
         findViewsByIds();
+
+        searchTask = findViewById(R.id.searchTask);
+        searchTask.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterTasks(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+
         setOnClickListeners();
 
         db = FirebaseFirestore.getInstance();
@@ -56,6 +75,20 @@ public class TaskListActivity extends BaseActivity {
         recyclerTask.setAdapter(taskAdapter);
 
         loadTasksFromFirestore();
+    }
+
+    private void filterTasks(String query) {
+        List<Task> filteredList = new ArrayList<>();
+        List<String> filteredIdList = new ArrayList<>();
+        for (int i = 0; i < taskList.size(); i++) {
+            Task task = taskList.get(i);
+            if (task.getTitle() != null &&
+                    task.getTitle().toLowerCase().contains(query.toLowerCase())) {
+                filteredList.add(task);
+                filteredIdList.add(taskIdList.get(i));
+            }
+        }
+        taskAdapter.update(filteredList, filteredIdList);
     }
 
     private void findViewsByIds() {

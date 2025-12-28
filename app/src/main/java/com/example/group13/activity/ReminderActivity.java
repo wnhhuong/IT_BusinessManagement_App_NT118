@@ -45,6 +45,7 @@ public class ReminderActivity extends BaseActivity {
 
         db = FirebaseFirestore.getInstance();
 
+        setupNavigation();
         initViews();
         setupRecyclerView();
         setupListeners();

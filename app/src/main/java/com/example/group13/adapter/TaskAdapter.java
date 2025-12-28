@@ -113,6 +113,12 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         return taskList.size();
     }
 
+    public void update(List<Task> newTaskList, List<String> newTaskIdList) {
+        this.taskList = newTaskList;
+        this.taskIdList = newTaskIdList;
+        notifyDataSetChanged();
+    }
+
     static class TaskViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvTaskTitle, tvAssignee, tvDeadline;
