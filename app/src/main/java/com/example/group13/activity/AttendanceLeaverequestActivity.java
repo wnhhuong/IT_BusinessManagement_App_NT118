@@ -71,8 +71,6 @@ public class AttendanceLeaverequestActivity extends BaseActivity {
         layoutSelectDateRange.setOnClickListener(v -> selectStartDate());
         btnSubmit.setOnClickListener(v -> submitLeaveRequest());
     }
-
-    // ===== BACK BUTTON =====
     private void setupBackButton() {
         btnBack.setOnClickListener(v -> {
             Intent intent = new Intent(AttendanceLeaverequestActivity.this, HomeActivity.class);
@@ -120,8 +118,6 @@ public class AttendanceLeaverequestActivity extends BaseActivity {
             return date;
         }
     }
-
-    // ===== SUBMIT =====
     private void submitLeaveRequest() {
         String reason = etReasonLeave.getText().toString().trim();
         if (reason.isEmpty()) {

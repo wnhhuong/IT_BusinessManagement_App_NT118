@@ -40,7 +40,6 @@ public class AddReminderDialog extends Dialog {
         setContentView(R.layout.dialog_add_task);
         setCancelable(true);
 
-        // Mở dialog full chiều ngang
         setOnShowListener(dialog -> {
             if (getWindow() != null) {
                 getWindow().setLayout(
@@ -93,7 +92,6 @@ public class AddReminderDialog extends Dialog {
         btnSave.setOnClickListener(v -> saveReminder());
     }
 
-    // HIGHLIGHT PRIORITY ĐƯỢC CHỌN
     private void updatePriorityUI(RadioButton selected) {
 
         // reset

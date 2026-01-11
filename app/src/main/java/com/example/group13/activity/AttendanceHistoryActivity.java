@@ -115,7 +115,6 @@ public class AttendanceHistoryActivity extends BaseActivity {
                 });
     }
 
-    // ===== UPDATE ATTENDANCE =====
     private void updateAttendance(QuerySnapshot snapshot) {
         historyList.removeIf(item -> item.getType().equals("Check In") || item.getType().equals("Check Out"));
 
@@ -140,7 +139,6 @@ public class AttendanceHistoryActivity extends BaseActivity {
         }
     }
 
-    // ===== UPDATE LEAVE REQUEST =====
     private void updateLeaveRequest(QuerySnapshot snapshot) {
         historyList.removeIf(item -> item.getType().equals("Leave Request"));
 
@@ -158,7 +156,6 @@ public class AttendanceHistoryActivity extends BaseActivity {
         }
     }
 
-    // ===== UPDATE OVERTIME =====
     private void updateOvertime(QuerySnapshot snapshot) {
         historyList.removeIf(item -> item.getType().equals("Overtime"));
 
@@ -184,7 +181,6 @@ public class AttendanceHistoryActivity extends BaseActivity {
         }
     }
 
-    // ===== PARSE DATE/TIMESTAMP =====
     private Date parseDateObject(Object obj) {
         if (obj instanceof Timestamp) {
             return ((Timestamp) obj).toDate();

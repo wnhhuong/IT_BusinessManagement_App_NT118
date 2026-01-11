@@ -2,7 +2,6 @@ package com.example.group13.model;
 
 public class Task {
 
-    // ===== Firestore documentId (client-side only) =====
     private String id;
 
     // ===== Core data =====
@@ -10,18 +9,15 @@ public class Task {
     private String description;
 
     // ID references
-    private String employeeId;   // userId
-    private String projectId;    // projectId
+    private String employeeId;
+    private String projectId;
 
     private double cost;
-    private long deadline;       // millis
+    private long deadline;
     private boolean done;
 
     public Task() {
-        // required by Firestore
     }
-
-    // ===== Getter & Setter =====
 
     public String getId() {
         return id;

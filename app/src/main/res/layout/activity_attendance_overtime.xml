@@ -4,7 +4,6 @@
     android:layout_height="match_parent"
     android:background="@drawable/pic_background2">
 
-    <!-- Nội dung chính -->
     <ScrollView
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
@@ -18,7 +17,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
@@ -44,8 +42,6 @@
                     android:textColor="@color/darkblue"
                     android:textSize="16sp" />
             </LinearLayout>
-
-            <!-- Title -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="50dp"
@@ -55,14 +51,12 @@
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
-            <!-- Card nhập thông tin tăng ca -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:dividerPadding="8dp"
                 android:orientation="vertical">
 
-                <!-- Reason -->
                 <EditText
                     android:id="@+id/etReasonOvertime"
                     android:layout_width="match_parent"
@@ -76,7 +70,6 @@
                     android:textColor="@color/black"
                     android:textSize="16sp" />
 
-                <!-- Date Range -->
                 <LinearLayout
                     android:id="@+id/layoutDateRange"
                     android:layout_width="match_parent"
@@ -131,7 +124,6 @@
                         android:fontFamily="@font/bevietnampro_regular" />
                 </LinearLayout>
 
-                <!-- Submit -->
                 <Button
                     android:id="@+id/btnSubmitOvertime"
                     android:layout_width="match_parent"
@@ -145,12 +137,9 @@
                     android:textSize="16sp" />
             </LinearLayout>
 
-            <!-- Lịch sử -->
-
         </LinearLayout>
     </ScrollView>
 
-    <!-- BOTTOM NAVIGATION BAR -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"

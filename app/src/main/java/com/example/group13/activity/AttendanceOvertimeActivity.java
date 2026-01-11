@@ -76,7 +76,6 @@ public class AttendanceOvertimeActivity extends BaseActivity {
         btnSubmitOvertime.setOnClickListener(v -> submitOvertime());
     }
 
-    // ===== BACK BUTTON =====
     private void setupBackButton() {
         btnBack.setOnClickListener(v -> {
             Intent intent = new Intent(AttendanceOvertimeActivity.this, HomeActivity.class);
@@ -86,7 +85,6 @@ public class AttendanceOvertimeActivity extends BaseActivity {
         });
     }
 
-    // ===== DATE PICKER =====
     private void showDatePicker() {
         int year = selectedDate.get(Calendar.YEAR);
         int month = selectedDate.get(Calendar.MONTH);
@@ -101,7 +99,6 @@ public class AttendanceOvertimeActivity extends BaseActivity {
         new DatePickerDialog(this, listener, year, month, day).show();
     }
 
-    // ===== TIME PICKER =====
     private void showTimePicker() {
         TimePickerDialog.OnTimeSetListener startListener = (view, hourOfDay, minute) -> {
             startHour = hourOfDay;
@@ -119,8 +116,6 @@ public class AttendanceOvertimeActivity extends BaseActivity {
 
         new TimePickerDialog(this, startListener, 9, 0, true).show();
     }
-
-    // ===== SUBMIT =====
     private void submitOvertime() {
         String dateDisplay = txtDateRange.getText().toString();
         String timeRange = txtTimeRange.getText().toString();
@@ -163,7 +158,6 @@ public class AttendanceOvertimeActivity extends BaseActivity {
                 .addOnFailureListener(e -> showCustomToast("Failed to submit", false));
     }
 
-    // ===== MODEL =====
     public static class OvertimeRequest {
         public String uid;
         public String date;
@@ -181,8 +175,6 @@ public class AttendanceOvertimeActivity extends BaseActivity {
             this.submitDate = submitDate;
         }
     }
-
-    // ================= CUSTOM TOAST =================
     private void showCustomToast(String message, boolean isSuccess) {
         Toast toast = new Toast(this);
         toast.setDuration(Toast.LENGTH_SHORT);

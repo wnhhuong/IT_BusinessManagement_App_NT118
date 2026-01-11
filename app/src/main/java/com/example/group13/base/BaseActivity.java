@@ -13,6 +13,7 @@ import com.example.group13.R;
 import com.example.group13.activity.AttendanceHistoryActivity;
 import com.example.group13.activity.HomeActivity;
 import com.example.group13.activity.ProjectListActivity;
+import com.example.group13.activity.SettingActivity;
 import com.example.group13.activity.SettingLanguageActivity;
 import com.example.group13.helper.LanguageHelper;
 import com.example.group13.model.Employee;
@@ -21,15 +22,11 @@ import com.google.firebase.auth.FirebaseUser;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
-    /* ===================== LANGUAGE ===================== */
-
     @Override
     protected void attachBaseContext(Context newBase) {
         // Áp dụng ngôn ngữ cho toàn app
         super.attachBaseContext(LanguageHelper.applyLanguage(newBase));
     }
-
-    /* ===================== NAVIGATION ===================== */
 
     protected LinearLayout NavHome, NavProject, NavAttendance, NavAccount;
 
@@ -57,14 +54,12 @@ public abstract class BaseActivity extends AppCompatActivity {
         if (id == R.id.navHome) target = HomeActivity.class;
         else if (id == R.id.navProject) target = ProjectListActivity.class;
         else if (id == R.id.navAttendance) target = AttendanceHistoryActivity.class;
-        else if (id == R.id.navAccount) target = SettingLanguageActivity.class;
+        else if (id == R.id.navAccount) target = SettingActivity.class;
 
         if (target != null && !getClass().equals(target)) {
             startActivity(new Intent(this, target));
         }
     };
-
-    /* ===================== AUTH & PERMISSION ===================== */
 
     protected static Employee currentEmployee;
 
@@ -81,16 +76,10 @@ public abstract class BaseActivity extends AppCompatActivity {
         currentEmployee = employee;
     }
 
-    /**
-     * Admin cố định theo UID
-     */
     protected boolean isAdmin() {
         return "r5tpV2Ubv0XVE6y8V1IY8VdqcrF3".equals(getCurrentUserUid());
     }
 
-    /**
-     * HR dựa theo position trong Employee
-     */
     protected boolean isHR() {
         if (currentEmployee == null) return false;
 
@@ -99,10 +88,6 @@ public abstract class BaseActivity extends AppCompatActivity {
 
         return pos.trim().equalsIgnoreCase("HR Executive");
     }
-
-    /**
-     * Quyền quản lý nhân viên
-     */
     protected boolean canManageEmployee() {
         return isAdmin() || isHR();
     }

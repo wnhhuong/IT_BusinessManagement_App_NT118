@@ -111,21 +111,14 @@
                     android:background="@color/darkblue" />
 
                 <TextView
-                    android:id="@+id/txtChooseProject"
+                    android:id="@+id/txtProject"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:fontFamily="@font/bevietnampro_regular"
-                    android:text="Choose Project"
                     android:textColor="@color/black"
                     android:textSize="14sp" />
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_arrow_drop_down"
-                    android:contentDescription="Dropdown Arrow"
-                    app:tint="@color/darkblue" />
             </LinearLayout>
 
             <LinearLayout
@@ -214,46 +207,6 @@
                     android:src="@drawable/ic_arrow_drop_down"
                     android:contentDescription="Dropdown Arrow"
                     app:tint="@color/darkblue" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:background="@drawable/custom_edittext"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@drawable/ic_attach_money"
-                    android:contentDescription="Project Cost Icon"
-                    app:tint="@color/darkblue" />
-
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
-                    android:background="@color/darkblue" />
-
-                <EditText
-                    android:id="@+id/etProjectcost"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@null"
-                    android:fontFamily="@font/bevietnampro_regular"
-                    android:hint="Project cost"
-                    android:inputType="numberDecimal"
-                    android:textColor="@color/black"
-                    android:textSize="14sp"
-                    android:paddingStart="0dp"
-                    android:paddingEnd="0dp" />
             </LinearLayout>
 
             <LinearLayout

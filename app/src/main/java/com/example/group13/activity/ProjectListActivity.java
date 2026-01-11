@@ -87,6 +87,7 @@ public class ProjectListActivity extends BaseActivity {
 
         Map<String, Project> tempMap = new HashMap<>();
 
+        //lỗi dup proj
         db.collection("projects")
                 .get()
                 .addOnSuccessListener(querySnapshot -> {

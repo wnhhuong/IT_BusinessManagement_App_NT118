@@ -7,7 +7,6 @@
     android:layout_height="match_parent"
     android:background="@drawable/pic_background2">
 
-    <!-- SCROLL VIEW (Nội dung chính) -->
     <ScrollView
         android:id="@+id/scrollView"
         android:layout_width="0dp"
@@ -23,7 +22,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- HEADER -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
@@ -50,7 +48,6 @@
                     android:textSize="16sp" />
             </LinearLayout>
 
-            <!-- TIÊU ĐỀ -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="55dp"
@@ -60,7 +57,6 @@
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
-            <!-- Lý do xin nghỉ -->
             <EditText
                 android:id="@+id/etReasonLeave"
                 android:layout_width="match_parent"
@@ -71,7 +67,6 @@
                 android:textColor="@color/black"
                 android:textSize="14sp" />
 
-            <!-- CHỌN NGÀY NGHỈ (MỚI THÊM) -->
             <LinearLayout
                 android:id="@+id/layoutSelectDateRange"
                 android:layout_width="match_parent"
@@ -101,7 +96,6 @@
                     android:fontFamily="@font/bevietnampro_regular" />
             </LinearLayout>
 
-            <!-- Nút xác nhận -->
             <Button
                 android:id="@+id/btnSubmitLeave"
                 android:layout_width="match_parent"
@@ -111,12 +105,9 @@
                 android:textColor="@color/white"
                 android:textSize="16sp" />
 
-            <!-- LỊCH SỬ -->
-
         </LinearLayout>
     </ScrollView>
 
-    <!-- BOTTOM NAVIGATION BAR -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"

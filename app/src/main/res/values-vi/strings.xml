@@ -1,13 +1,10 @@
 <resources>
 
-    <!-- App -->
     <string name="app_name">ITBM</string>
 
-    <!-- Welcome -->
     <string name="welcome">Chào mừng!</string>
     <string name="welcomeback">Chào mừng bạn quay lại!</string>
 
-    <!-- Auth -->
     <string name="login">Đăng nhập</string>
     <string name="signup">Đăng ký</string>
     <string name="email">Email</string>
@@ -26,7 +23,6 @@
     <string name="end_time">Giờ kết thúc</string>
     <string name="select_end_time">Chọn giờ kết thúc</string>
 
-    <!-- Navigation -->
     <string name="home">Trang chủ</string>
     <string name="project">Dự án</string>
     <string name="attendance">Chấm công</string>
@@ -37,7 +33,6 @@
     <string name="history">Lịch sử</string>
     <string name="employee">Nhân viên</string>
 
-    <!-- Attendance -->
     <string name="attendance_history">Lịch sử chấm công</string>
     <string name="attendance_records">Bản ghi chấm công</string>
     <string name="history_details">Chi tiết lịch sử</string>
@@ -53,7 +48,6 @@
     <string name="overtime_request">Yêu cầu tăng ca</string>
     <string name="placeholder">Nội dung mẫu</string>
 
-    <!-- Employee Info -->
     <string name="employee_information">Thông tin nhân viên</string>
     <string name="employee_name">Tên nhân viên</string>
     <string name="employee_id">Mã nhân viên</string>
@@ -77,7 +71,6 @@
     <string name="last_paycheck">Lần trả lương gần nhất</string>
     <string name="information">Thông tin</string>
 
-    <!-- Employee Management -->
     <string name="employee_list">Danh sách nhân viên</string>
     <string name="add_employee">Thêm nhân viên</string>
     <string name="search_employee">Tìm kiếm nhân viên...</string>
@@ -85,7 +78,6 @@
     <string name="delete_detail">Xóa</string>
     <string name="delete_account">Xóa tài khoản</string>
 
-    <!-- Project -->
     <string name="search_empbloyee">Tìm kiếm nhân viên...</string>
     <string name="recent_project">Dự án gần đây</string>
     <string name="project_list">Danh sách dự án</string>
@@ -108,12 +100,10 @@
     <string name="percent_complete" formatted="false">65%</string>
     <string name="search_project">Tìm kiếm dự án</string>
 
-    <!-- Project Document -->
     <string name="project_documents">Cập nhật tệp</string>
     <string name="upload_document">Tải lên tài liệu (PDF/Hình ảnh)</string>
     <string name="project_document">Tài liệu dự án</string>
 
-    <!-- Task -->
     <string name="profile">Hồ sơ</string>
     <string name="my_task">Nhiệm vụ</string>
     <string name="view_task">Xem công việc</string>
@@ -138,7 +128,6 @@
     <string name="high">Cao</string>
     <string name="search_task">Tìm kiếm công việc</string>
 
-    <!-- Salary -->
     <string name="my_salary">Lương</string>
     <string name="salary_information">Thông tin lương</string>
     <string name="base_salary">Lương cơ bản</string>
@@ -147,20 +136,17 @@
     <string name="employee_salary">Lương:</string>
     <string name="employee_position_salary">Chức vụ:</string>
 
-    <!-- Notification -->
     <string name="notifications">Thông báo</string>
     <string name="notification">Thông báo</string>
     <string name="notification_title">Bạn được phân công dự án mới</string>
     <string name="notification_content">Bạn đã được phân công vào dự án Quản lý bán hàng trực tuyến</string>
     <string name="notification_time">3 giờ trước</string>
 
-    <!-- Language -->
     <string name="language">Ngôn ngữ</string>
     <string name="select_language">Chọn ngôn ngữ</string>
     <string name="english">Tiếng Anh</string>
     <string name="vietnamese">Tiếng Việt</string>
 
-    <!-- Common / Action -->
     <string name="search">Tìm kiếm...</string>
     <string name="done">Hoàn tất</string>
     <string name="all">Tất cả</string>
@@ -172,7 +158,6 @@
     <string name="no">Không</string>
     <string name="time">Thời gian: </string>
 
-    <!-- Account -->
     <string name="change_password">Đổi mật khẩu</string>
     <string name="current_password">Mật khẩu hiện tại</string>
     <string name="new_password">Mật khẩu mới</string>

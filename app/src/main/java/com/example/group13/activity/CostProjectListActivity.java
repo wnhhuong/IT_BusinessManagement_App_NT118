@@ -50,7 +50,6 @@ public class CostProjectListActivity extends AppCompatActivity {
                     CostActivity.class
             );
 
-            // ✅ TRUYỀN ĐÚNG FIRESTORE DOCUMENT ID
             intent.putExtra("project_doc_id", project.getProjectId());
             startActivity(intent);
         });
@@ -63,10 +62,6 @@ public class CostProjectListActivity extends AppCompatActivity {
 
         btnBack.setOnClickListener(v -> finish());
     }
-
-    // =========================
-    // LOAD PROJECTS - FIRESTORE
-    // =========================
     private void loadProjectsFromFirestore() {
         db.collection("projects")
                 .get()
@@ -78,7 +73,6 @@ public class CostProjectListActivity extends AppCompatActivity {
                     for (DocumentSnapshot doc : querySnapshot) {
                         Project project = doc.toObject(Project.class);
                         if (project != null) {
-                            // 🔥 LƯU DOCUMENT ID
                             project.setProjectId(doc.getId());
 
                             projectList.add(project);
@@ -93,10 +87,6 @@ public class CostProjectListActivity extends AppCompatActivity {
                                 Toast.LENGTH_LONG).show()
                 );
     }
-
-    // =========================
-    // SEARCH
-    // =========================
     private void setupSearch() {
         searchProject.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}

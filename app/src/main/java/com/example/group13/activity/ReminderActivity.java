@@ -91,8 +91,6 @@ public class ReminderActivity extends BaseActivity {
             applyFilter();
         });
     }
-
-    // ================= FIREBASE =================
     private void loadReminders() {
 
         String uid = FirebaseAuth.getInstance().getUid();
@@ -122,8 +120,6 @@ public class ReminderActivity extends BaseActivity {
                                 Toast.LENGTH_LONG).show()
                 );
     }
-
-    // ================= FILTER =================
     private void applyFilter() {
 
         displayReminders.clear();

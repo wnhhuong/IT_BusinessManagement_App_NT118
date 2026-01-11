@@ -34,20 +34,15 @@ import java.util.Map;
 
 public class AttendanceActivity extends BaseActivity {
 
-    // ================= UI =================
     private ImageButton btnBack;
     private TextView tvName, tvId, tvStatus, tvTime;
     private FrameLayout cameraPreview;
-
-    // ================= FIREBASE =================
     private FirebaseAuth auth;
     private FirebaseFirestore db;
     private FirebaseUser currentUser;
 
     private String userName = "Unknown";
     private String employeeId = "N/A";
-
-    // ================= QR =================
     private DecoratedBarcodeView barcodeView;
     private static final int CAMERA_PERMISSION = 1001;
     private boolean isProcessing = false;
@@ -66,7 +61,6 @@ public class AttendanceActivity extends BaseActivity {
         checkCameraPermission();
     }
 
-    // ================= INIT =================
 
     private void findViews() {
         btnBack = findViewById(R.id.imageButtonBack);
@@ -88,7 +82,6 @@ public class AttendanceActivity extends BaseActivity {
         btnBack.setOnClickListener(v -> finish());
     }
 
-    // ================= LOAD USER =================
 
     private void loadUserInfo() {
         if (currentUser == null) return;
@@ -110,7 +103,6 @@ public class AttendanceActivity extends BaseActivity {
                 });
     }
 
-    // ================= QR SETUP =================
 
     private void initQrScanner() {
         barcodeView = new DecoratedBarcodeView(this);
@@ -137,7 +129,6 @@ public class AttendanceActivity extends BaseActivity {
         }
     }
 
-    // ================= QR CALLBACK =================
 
     private final BarcodeCallback qrCallback = result -> {
         if (isProcessing) return;
@@ -195,7 +186,6 @@ public class AttendanceActivity extends BaseActivity {
         }, 1500);
     }
 
-    // ================= ATTENDANCE =================
 
     private void processAttendance(String locationCode) {
         if (currentUser == null) return;
@@ -266,7 +256,6 @@ public class AttendanceActivity extends BaseActivity {
         });
     }
 
-    // ================= UTIL =================
 
     private String getToday() {
         return new SimpleDateFormat(
@@ -290,8 +279,6 @@ public class AttendanceActivity extends BaseActivity {
         toast.setDuration(Toast.LENGTH_SHORT);
         toast.show();
     }
-
-    // ================= LIFECYCLE =================
 
     @Override
     protected void onResume() {

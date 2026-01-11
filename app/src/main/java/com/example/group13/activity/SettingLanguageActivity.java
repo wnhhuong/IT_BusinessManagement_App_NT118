@@ -1,67 +1,80 @@
 package com.example.group13.activity;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
+import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.Nullable;
 
 import com.example.group13.R;
 import com.example.group13.base.BaseActivity;
+import com.example.group13.helper.LanguageHelper;
 
 public class SettingLanguageActivity extends BaseActivity {
 
-    ImageButton btn_back;
-    private LinearLayout layoutVietnamese, layoutEnglish;
-    private RadioButton rbVietnamese, rbEnglish;
+    ImageButton imageButtonBack;
+    LinearLayout layoutVietnamese, layoutEnglish;
+    RadioButton rbVietnamese, rbEnglish;
+    TextView btnSave;
+
+    String selectedLanguage;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_setting_language);
 
-        setupNavigation();
-        findViewsByIds();
-        setOnClickListeners();
+        findViews();
+        loadCurrentLanguage();
+        setupEvents();
     }
 
-    private void findViewsByIds() {
+    private void findViews() {
+        imageButtonBack = findViewById(R.id.imageButtonBack);
         layoutVietnamese = findViewById(R.id.layoutVietnamese);
         layoutEnglish = findViewById(R.id.layoutEnglish);
         rbVietnamese = findViewById(R.id.rbVietnamese);
         rbEnglish = findViewById(R.id.rbEnglish);
-        btn_back = findViewById(R.id.imageButtonBack);
+        btnSave = findViewById(R.id.btnSave);
     }
 
-    private void setOnClickListeners() {
+    private void loadCurrentLanguage() {
+        selectedLanguage = LanguageHelper.getLanguage(this);
+        updateRadioUI();
+    }
 
-        btn_back.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(SettingLanguageActivity.this, SettingActivity.class);
-                startActivity(intent);
-            }
-        });
+    private void updateRadioUI() {
+        rbVietnamese.setChecked("vi".equals(selectedLanguage));
+        rbEnglish.setChecked("en".equals(selectedLanguage));
+    }
 
-        layoutVietnamese.setOnClickListener(v -> {
-            rbVietnamese.setChecked(true);
-            rbEnglish.setChecked(false);
-        });
+    private void setupEvents() {
 
-        layoutEnglish.setOnClickListener(v -> {
-            rbEnglish.setChecked(true);
-            rbVietnamese.setChecked(false);
-        });
+        imageButtonBack.setOnClickListener(v -> finish());
 
-        rbVietnamese.setOnClickListener(v -> {
-            rbEnglish.setChecked(false);
-        });
+        layoutVietnamese.setOnClickListener(v -> selectVietnamese());
+        rbVietnamese.setOnClickListener(v -> selectVietnamese());
 
-        rbEnglish.setOnClickListener(v -> {
-            rbVietnamese.setChecked(false);
+        layoutEnglish.setOnClickListener(v -> selectEnglish());
+        rbEnglish.setOnClickListener(v -> selectEnglish());
+
+        btnSave.setOnClickListener(v -> {
+            LanguageHelper.setLanguage(this, selectedLanguage);
+            recreate(); // 🔥 reload Activity – KHÔNG về Home
         });
+    }
+
+    private void selectVietnamese() {
+        selectedLanguage = "vi";
+        rbVietnamese.setChecked(true);
+        rbEnglish.setChecked(false);
+    }
+
+    private void selectEnglish() {
+        selectedLanguage = "en";
+        rbEnglish.setChecked(true);
+        rbVietnamese.setChecked(false);
     }
 }

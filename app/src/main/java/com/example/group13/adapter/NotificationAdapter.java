@@ -21,8 +21,6 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
     public NotificationAdapter(List<Notification> list) {
         this.list = list;
     }
-
-    // Hàm cập nhật dữ liệu mới
     public void updateData(List<Notification> newList) {
         this.list = newList;
         notifyDataSetChanged();

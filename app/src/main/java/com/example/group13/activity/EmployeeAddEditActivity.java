@@ -40,7 +40,6 @@ import com.example.group13.base.CloudinaryManager;
 
 public class EmployeeAddEditActivity extends AppCompatActivity {
 
-    // Views
     ImageButton btnBack;
     Button btnSave, btnCancel;
     LinearLayout layoutBirthday, layoutStartDate;
@@ -49,7 +48,6 @@ public class EmployeeAddEditActivity extends AppCompatActivity {
     TextView txtBirthday, txtStartDate;
     RadioButton rbMale, rbFemale;
 
-    // Firebase
     FirebaseAuth auth;
     FirebaseFirestore db;
 
@@ -77,6 +75,7 @@ public class EmployeeAddEditActivity extends AppCompatActivity {
         employeeId = getIntent().getStringExtra("EMPLOYEE_ID");
         isEditMode = getIntent().getBooleanExtra("IS_EDIT", false);
 
+        // đoi nút
         if (isEditMode && employeeId != null) {
             loadEmployeeDetail(employeeId);
             btnSave.setText("Update");
@@ -92,56 +91,25 @@ public class EmployeeAddEditActivity extends AppCompatActivity {
         btnBack = findViewById(R.id.imageButtonBack);
         btnSave = findViewById(R.id.btnSave);
         btnCancel = findViewById(R.id.btnCancel);
-
         etEmployeeName = findViewById(R.id.etEmployeeName);
         etPhone = findViewById(R.id.etPhone);
         etEmail = findViewById(R.id.etEmail);
-
         autoPosition = findViewById(R.id.autoPosition);
         autoDepartment = findViewById(R.id.autoDepartment);
-
         txtBirthday = findViewById(R.id.txtBirthday);
         txtStartDate = findViewById(R.id.txtStartDate);
         layoutBirthday = findViewById(R.id.layoutBirthday);
         layoutStartDate = findViewById(R.id.layoutStartDate);
-
         imgAvatarCamera = findViewById(R.id.imgAvatarCamera);
         imgAvatar = findViewById(R.id.imgAvatar);
-
         rbMale = findViewById(R.id.rbMale);
         rbFemale = findViewById(R.id.rbFemale);
     }
 
-    private final String[] POSITION_LIST = {
-            "Engineering Manager",
-            "Tech Lead",
-            "Senior Software Engineer",
-            "Software Engineer",
-            "Junior Software Engineer",
-            "Mobile Developer",
-            "Backend Developer",
-            "Frontend Developer",
-            "Fullstack Developer",
-            "QA Engineer",
-            "DevOps Engineer",
-            "UI/UX Designer",
-            "Product Manager",
-            "Business Analyst",
-            "HR Executive",
-            "Accountant"
+    private final String[] POSITION_LIST = {"Engineering Manager", "Tech Lead", "Senior Software Engineer", "Software Engineer", "Junior Software Engineer", "Mobile Developer", "Backend Developer", "Frontend Developer", "Fullstack Developer", "QA Engineer", "DevOps Engineer", "UI/UX Designer", "Product Manager", "Business Analyst", "HR Executive", "Accountant"
     };
 
-    private final String[] DEPARTMENT_LIST = {
-            "Engineering",
-            "Product",
-            "Quality Assurance",
-            "DevOps / Infrastructure",
-            "UI/UX Design",
-            "Human Resources",
-            "Finance & Accounting",
-            "Sales",
-            "Marketing",
-            "Customer Support"
+    private final String[] DEPARTMENT_LIST = {"Engineering", "Product", "Quality Assurance", "DevOps / Infrastructure", "UI/UX Design", "Human Resources", "Finance & Accounting", "Sales", "Marketing", "Customer Support"
     };
 
     private void setupDropdowns() {

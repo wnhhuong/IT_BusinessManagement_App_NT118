@@ -6,7 +6,7 @@ public class Project {
 
     private transient String firebaseKey;
 
-    private String projectId; // ID nghiệp vụ (ID002)
+    private String projectId;
     private String name;
 
     private String managerId;
@@ -41,9 +41,7 @@ public class Project {
         this.startDate = startDate;
         this.endDate = endDate;
     }
-
-    // ===== GETTER =====
-    public String getFirebaseKey() { return firebaseKey; } // 🔥
+    public String getFirebaseKey() { return firebaseKey; }
     public String getProjectId() { return projectId; }
     public String getName() { return name; }
     public String getManagerId() { return managerId; }
@@ -54,9 +52,7 @@ public class Project {
     public String getStartDate() { return startDate; }
     public String getEndDate() { return endDate; }
     public String getDocumentUrl() { return documentUrl; }
-
-    // ===== SETTER =====
-    public void setFirebaseKey(String firebaseKey) { this.firebaseKey = firebaseKey; } // 🔥
+    public void setFirebaseKey(String firebaseKey) { this.firebaseKey = firebaseKey; }
     public void setDocumentUrl(String documentUrl) { this.documentUrl = documentUrl; }
     public void setProjectId(String projectId) { this.projectId = projectId; }
 }

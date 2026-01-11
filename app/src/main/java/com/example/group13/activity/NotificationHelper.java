@@ -10,8 +10,6 @@ import java.util.Locale;
 import java.util.Map;
 
 public class NotificationHelper {
-
-    // ==================== Core method ====================
     public static void pushNotification(String title, String content) {
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
@@ -31,8 +29,6 @@ public class NotificationHelper {
                 .collection("items")
                 .add(data);
     }
-
-    // ==================== Employee ====================
     public static void notifyEmployeeAdded(String employeeName) {
         pushNotification("New Employee", "You have added employee " + employeeName);
     }
@@ -41,7 +37,6 @@ public class NotificationHelper {
         pushNotification("Employee Updated", "You have updated employee " + employeeName);
     }
 
-    // ==================== Project ====================
     public static void notifyProjectCreated(String projectName) {
         pushNotification("New Project", "Project \"" + projectName + "\" has been created");
     }
@@ -50,7 +45,6 @@ public class NotificationHelper {
         pushNotification("Project Updated", "Project \"" + projectName + "\" has been updated");
     }
 
-    // ==================== Task ====================
     public static void notifyTaskAssigned(String taskName) {
         pushNotification("Task Assigned", "You have been assigned task \"" + taskName + "\"");
     }
@@ -59,7 +53,6 @@ public class NotificationHelper {
         pushNotification("Task Completed", "Task \"" + taskName + "\" has been completed");
     }
 
-    // ==================== Reminder ====================
     public static void notifyReminderSet(String reminderTitle) {
         pushNotification("Reminder Set", "Reminder \"" + reminderTitle + "\" has been set");
     }

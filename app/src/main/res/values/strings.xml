@@ -3,11 +3,9 @@
     <!-- App -->
     <string name="app_name">ITBM</string>
 
-    <!-- Welcome -->
     <string name="welcome">Welcome!</string>
     <string name="welcomeback">Welcome back!</string>
 
-    <!-- Auth -->
     <string name="login">Login</string>
     <string name="signup">Sign up</string>
     <string name="email">Email</string>
@@ -28,7 +26,6 @@
     <string name="end_time">End time</string>
     <string name="select_end_time">Select end time</string>
 
-    <!-- Navigation -->
     <string name="home">Home</string>
     <string name="attendance">Attendance</string>
     <string name="setting">Setting</string>
@@ -38,7 +35,6 @@
     <string name="history">History</string>
     <string name="employee">Employee</string>
 
-    <!-- Attendance -->
     <string name="attendance_history">Attendance History</string>
     <string name="attendance_records">Attendance Records</string>
     <string name="history_details">History Details</string>
@@ -54,7 +50,6 @@
     <string name="overtime_request">Overtime Request</string>
     <string name="placeholder">Placeholder</string>
 
-    <!-- Employee Info -->
     <string name="employee_information">Employee Information</string>
     <string name="employee_name">Employee Name</string>
     <string name="employee_id">Employee ID</string>
@@ -78,7 +73,6 @@
     <string name="last_paycheck">Last Paycheck</string>
     <string name="information">Information</string>
 
-    <!-- Employee Management -->
     <string name="employee_list">Employee List</string>
     <string name="add_employee">Add Employee</string>
     <string name="search_employee">Search Employee</string>
@@ -86,7 +80,6 @@
     <string name="delete_detail">Delete</string>
     <string name="delete_account">Delete Account</string>
 
-    <!-- Project -->
     <string name="recent_project">Recent project</string>
     <string name="project_list">Project List</string>
     <string name="project_detail">Project Detail</string>
@@ -108,12 +101,10 @@
     <string name="percent_complete" formatted="false">65%</string>
     <string name="search_project">Search Project</string>
 
-    <!-- Project Document -->
     <string name="project_documents">Update File</string>
     <string name="upload_document">Upload Document (PDF/Image)</string>
     <string name="project_document">Project Document</string>
 
-    <!-- Task -->
     <string name="profile">Profile</string>
     <string name="my_task">My task</string>
     <string name="view_task">View Task</string>
@@ -138,7 +129,6 @@
     <string name="high">High</string>
     <string name="search_task">Search Task</string>
 
-    <!-- Salary -->
     <string name="my_salary">My salary</string>
     <string name="salary_information">Salary Information</string>
     <string name="base_salary">Base salary</string>
@@ -147,20 +137,17 @@
     <string name="employee_salary">Salary:</string>
     <string name="employee_position_salary">Position:</string>
 
-    <!-- Notification -->
     <string name="notifications">Notifications</string>
     <string name="notification">Notification</string>
     <string name="notification_title">New project assigned</string>
     <string name="notification_content">You have been assigned to the project Online Sales Management</string>
     <string name="notification_time">3 hours ago</string>
 
-    <!-- Language -->
     <string name="language">Language</string>
     <string name="select_language">Select Language</string>
     <string name="english">English</string>
     <string name="vietnamese">Vietnamese</string>
 
-    <!-- Common / Action -->
     <string name="search">Search...</string>
     <string name="done">Done</string>
     <string name="all">All</string>
@@ -172,7 +159,6 @@
     <string name="no">No</string>
     <string name="time">Time: </string>
 
-    <!-- Account -->
     <string name="change_password">Change Password</string>
     <string name="current_password">Current Password</string>
     <string name="new_password">New Password</string>
