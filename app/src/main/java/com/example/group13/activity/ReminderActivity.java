@@ -22,13 +22,10 @@ import java.util.Collections;
 import java.util.List;
 
 public class ReminderActivity extends BaseActivity {
-
-    // UI
     private ImageButton btnBack, btnAdd;
     private RecyclerView recyclerView;
     private TextView tabPending, tabDone, tabAll;
 
-    // Data
     private FirebaseFirestore db;
     private ReminderAdapter adapter;
 
@@ -91,8 +88,8 @@ public class ReminderActivity extends BaseActivity {
             applyFilter();
         });
     }
-    private void loadReminders() {
 
+    private void loadReminders() {
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
 
@@ -120,8 +117,8 @@ public class ReminderActivity extends BaseActivity {
                                 Toast.LENGTH_LONG).show()
                 );
     }
-    private void applyFilter() {
 
+    private void applyFilter() {
         displayReminders.clear();
 
         for (Reminder r : allReminders) {
@@ -133,7 +130,6 @@ public class ReminderActivity extends BaseActivity {
             }
         }
 
-        // 🔽 SORT THEO PRIORITY
         displayReminders.sort((r1, r2) ->
                 getPriorityValue(r1.getPriority()) - getPriorityValue(r2.getPriority())
         );
@@ -157,8 +153,6 @@ public class ReminderActivity extends BaseActivity {
         tabDone.setAlpha(currentFilter == Filter.DONE ? 1f : 0.5f);
         tabAll.setAlpha(currentFilter == Filter.ALL ? 1f : 0.5f);
     }
-
-    // ================= SAVE REMINDER =================
     public void saveReminder(Reminder reminder) {
 
         String uid = FirebaseAuth.getInstance().getUid();
@@ -169,23 +163,21 @@ public class ReminderActivity extends BaseActivity {
         CollectionReference ref = db.collection("reminders");
 
         if (reminder.getId() != null && !reminder.getId().isEmpty()) {
-            // Cập nhật Reminder
             ref.document(reminder.getId())
                     .set(reminder, SetOptions.merge())
                     .addOnSuccessListener(unused -> {
                         Toast.makeText(this, "Reminder updated", Toast.LENGTH_SHORT).show();
-                        loadReminders(); // chỉ load lại, không tạo notification
+                        loadReminders();
                     })
                     .addOnFailureListener(e ->
                             Toast.makeText(this, "Update failed: " + e.getMessage(), Toast.LENGTH_SHORT).show()
                     );
         } else {
-            // Thêm Reminder mới
             ref.add(reminder)
                     .addOnSuccessListener(docRef -> {
                         reminder.setId(docRef.getId());
                         Toast.makeText(this, "Reminder added", Toast.LENGTH_SHORT).show();
-                        loadReminders(); // chỉ load lại, không tạo notification
+                        loadReminders();
                     })
                     .addOnFailureListener(e ->
                             Toast.makeText(this, "Add failed: " + e.getMessage(), Toast.LENGTH_SHORT).show()
